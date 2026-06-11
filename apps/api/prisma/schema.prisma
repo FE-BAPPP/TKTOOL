@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../node_modules/@prisma/client/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ModuleRun {
+  id          String   @id @default(cuid())
+  workspaceId  String
+  moduleKey   String
+  status      String
+  durationMs Int?
+  errorMessage String?
+  inputJson   Json
+  outputJson  Json?
+  stepsJson   Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
